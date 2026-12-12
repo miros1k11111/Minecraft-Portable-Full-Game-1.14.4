@@ -1,46 +1,41 @@
-# Minecraft Portable 1.16.5
+# Minecraft Portable (1.16.5 & 26.3)
 
-Портативная сборка **Minecraft: Java Edition 1.16.5** (клиент + сервер) на базе встроенной `runtime/jre-x64` (`Java 1.8.0_51`).
+Портативная сборка **Minecraft: Java Edition** с поддержкой версий **1.16.5** и **26.3** (клиент + сервер) в одной папке, с сохранением ваших миров (`saves/`), ресурспаков (`resourcepacks/`), шейдеров (`shaderpacks/`), `nick.txt` и `uuid.txt`.
+
+## Версии
+
+| Версия | Скрипт установки | Запуск клиента | Запуск сервера | Java |
+| --- | --- | --- | --- | --- |
+| **1.16.5** | `Setup 1.16.5.bat` | `Client 1.16.5.bat` / `Client.bat` | `Start Server 1.16.5 (Console).bat` | Java 8 (`runtime/jre-x64`, уже в сборке) |
+| **26.3** | `Setup 26.3.bat` | `Client 26.3.bat` | `Start Server 26.3 (Console).bat` | Java 25 (`runtime/jre-25-x64`, скачивается автоматически) |
 
 ## Быстрый старт (Windows)
 
+### Для 1.16.5
 1. Запустите **`Setup 1.16.5.bat`**.
-   - Скрипт автоматически скачает официальные файлы Minecraft **1.16.5** с серверов Mojang (`piston-meta.mojang.com` / `resources.download.minecraft.net`) с проверкой SHA-1:
-     - `versions/1.16.5/1.16.5.json` и `versions/1.16.5/1.16.5.jar`
-     - недостающие библиотеки в `libraries/` и нативные DLL в `versions/1.16.5/1.16.5-natives/`
-     - индекс ресурсов `assets/indexes/1.16.json` и недостающие объекты в `assets/objects/` (уже имеющиеся файлы из 1.14.4 используются повторно)
-     - сервер `server/minecraft_server.1.16.5.jar`
-   - Обновит скрипты запуска:
-     - `Client 1.16.5.bat` и `Client.bat`
-     - `Start Server 1.16.5 (Console).bat` и `Start Server (Console).bat`
-     - `Start Server 1.16.5 (GUI).bat` и `Start Server (GUI).bat`
-   - При желании удалит устаревшие бинарники `1.14.4` (при этом `saves/`, `resourcepacks/`, `shaderpacks/`, `options*.txt`, `nick.txt`, `uuid.txt` и `runtime/` всегда сохраняются).
-
 2. Запустите **`Client 1.16.5.bat`** (или `Client.bat`).
 
-## Установка OptiFine 1.16.5 (опционально)
+### Для 26.3 (Wilderness Bound)
+1. Запустите **`Setup 26.3.bat`** — скрипт скачает официальные файлы Minecraft **26.3** с серверов Mojang с проверкой SHA-1, установит портативную **Java 25** в `runtime/jre-25-x64/` и переиспользует уже имеющиеся объекты из `assets/objects/`.
+2. Запустите **`Client 26.3.bat`**.
 
-1. Скачайте установщик OptiFine для 1.16.5 (например, `OptiFine_1.16.5_HD_U_G8.jar`) с официального сайта `optifine.net`.
-2. Положите файл `OptiFine_1.16.5_*.jar` в корень папки (рядом с `Setup OptiFine 1.16.5.bat`).
-3. Запустите **`Setup OptiFine 1.16.5.bat`** — он распакует `launchwrapper-of`, пропатчит клиент и создаст **`Client 1.16.5 (OptiFine).bat`**.
+## OptiFine / Шейдеры
+
+- **Для 1.16.5**: скачайте `OptiFine_1.16.5_HD_U_G8.jar` с `optifine.net`, положите в корень папки и запустите **`Setup OptiFine 1.16.5.bat`** — появится **`Client 1.16.5 (OptiFine).bat`**.
+- **Для 26.3**: для этой версии актуальны Fabric + Sodium + Iris (или превью-сборки OptiFine на `optifine.net`).
 
 ## Настройки
 
-- **Никнейм**: файл `nick.txt` (если пустой — спросит при запуске).
-- **UUID**: файл `uuid.txt` (если пустой — сгенерируется автоматически).
-- **Память (RAM)**: по умолчанию выделяется `2G`. Чтобы изменить объём (например, на `4G`), создайте файл `ram.txt` со строкой `4G`.
-- **Безопасность**: во все скрипты запуска клиента и сервера 1.16.5 добавлен флаг `-Dlog4j2.formatMsgNoLookups=true`.
+- **Никнейм**: `nick.txt` (если пустой — спросит при запуске).
+- **UUID**: `uuid.txt` (если пустой — сгенерируется автоматически).
+- **Память (RAM)**: по умолчанию `2G` для 1.16.5 и `4G` для 26.3. Чтобы задать свой объём для всех лаунчеров, создайте файл `ram.txt` со строкой, например `4G` или `6G`.
+- **Безопасность**: во все скрипты запуска добавлен флаг `-Dlog4j2.formatMsgNoLookups=true`.
 
 ## Кроссплатформенная сборка (Python 3)
 
-При необходимости подготовить папку сборки можно и через Python 3 (без сторонних зависимостей):
-
 ```bash
 python3 scripts/setup_1_16_5.py --target-os windows
+python3 scripts/setup_26_3.py --target-os windows
 ```
 
-Дополнительные параметры:
-- `--clean-1.14.4` — удалить старые файлы `1.14.4` после завершения
-- `--memory 4G` — задать объём памяти по умолчанию
-- `--workers 16` — число потоков загрузки ресурсов
-- `--target-os linux` — сгенерировать `client-1.16.5.sh` вместо `.bat`
+Дополнительные параметры: `--memory 4G`, `--workers 16`, `--skip-assets`, `--set-default`, `--target-os linux`.
