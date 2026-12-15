@@ -21,8 +21,8 @@
 
 ## OptiFine / Шейдеры
 
-- **Для 1.16.5**: скачайте `OptiFine_1.16.5_HD_U_G8.jar` с `optifine.net`, положите в корень папки и запустите **`Setup OptiFine 1.16.5.bat`** — появится **`Client 1.16.5 (OptiFine).bat`**.
-- **Для 26.3**: для этой версии актуальны Fabric + Sodium + Iris (или превью-сборки OptiFine на `optifine.net`).
+- **Для 1.16.5**: скачайте `OptiFine_1.16.5_HD_U_G8.jar` с `optifine.net`, положите в корень папки (или в `optifine/`) и запустите **`Setup OptiFine 1.16.5.bat`** — появится **`Client 1.16.5 (OptiFine).bat`**.
+- **Для 26.3**: скачайте `OptiFine_26.3_*.jar` (или `preview_OptiFine_26.3_*.jar` из раздела Preview Versions на `optifine.net`), положите в корень папки (или в `optifine/`) и запустите **`Setup OptiFine 26.3.bat`** — появится **`Client 26.3 (OptiFine).bat`**. (Если положить файл заранее до первого запуска `Setup 26.3.bat`, он установится автоматически.)
 
 ## Настройки
 

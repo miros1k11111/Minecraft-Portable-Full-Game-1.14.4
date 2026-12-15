@@ -654,6 +654,19 @@ if ($SetDefault) {
     Write-BatFile (Join-Path $RootDir "Start Server (GUI).bat") $serverGuiContent
 }
 
+# Check if an OptiFine 26.3 installer JAR is already present in RootDir
+$ofInstallers = @()
+$ofInstallers += Get-ChildItem -LiteralPath $RootDir -Filter "OptiFine_26.3_*.jar" -File -ErrorAction SilentlyContinue
+$ofInstallers += Get-ChildItem -LiteralPath $RootDir -Filter "preview_OptiFine_26.3_*.jar" -File -ErrorAction SilentlyContinue
+if ($ofInstallers -and $ofInstallers.Count -gt 0) {
+    $ofScript = Join-Path $PSScriptRoot "setup-optifine-26.3.ps1"
+    if (Test-Path -LiteralPath $ofScript) {
+        $newestOf = $ofInstallers | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+        Write-Host "Found OptiFine 26.3 installer: $($newestOf.Name). Installing..." -ForegroundColor Yellow
+        & $ofScript -InstallerPath $newestOf.FullName -Memory $Memory
+    }
+}
+
 Write-Host ""
 Write-Host "Done! Minecraft Portable 26.3 is ready." -ForegroundColor Green
 Write-Host "Java runtime:  runtime\jre-$javaMajor-x64"
